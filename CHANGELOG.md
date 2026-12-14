@@ -6,7 +6,7 @@ All notable changes to this project are documented here. The format follows
 ## [0.1.0] - Unreleased
 
 ### Added
-- `schemadiff compare` and `schemadiff snapshot` commands for PostgreSQL 12+ and MySQL 8.0+.
+- `dbdrift compare` and `dbdrift snapshot` commands for PostgreSQL 12+ and MySQL 8.0+.
 - Read-only catalog inspection of tables, columns, primary keys, indexes, unique, foreign
   key and check constraints, views and PostgreSQL enums.
 - Type, default and expression normalization so identical schemas yield zero changes.

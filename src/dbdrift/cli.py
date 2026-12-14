@@ -12,13 +12,13 @@ import sys
 from collections.abc import Sequence
 from pathlib import Path
 
-from schemadiff import __version__, snapshot
-from schemadiff.diff import DEFAULT_EXCLUDES, Options, diff_schemas, exceeds
-from schemadiff.errors import SchemaDiffError
-from schemadiff.inspect import inspect_database
-from schemadiff.model import Schema
-from schemadiff.report import FORMATS, SideInfo, render
-from schemadiff.urls import redact, resolve_url
+from dbdrift import __version__, snapshot
+from dbdrift.diff import DEFAULT_EXCLUDES, Options, diff_schemas, exceeds
+from dbdrift.errors import DbDriftError
+from dbdrift.inspect import inspect_database
+from dbdrift.model import Schema
+from dbdrift.report import FORMATS, SideInfo, render
+from dbdrift.urls import redact, resolve_url
 
 EXIT_OK = 0
 EXIT_DRIFT = 1
@@ -65,11 +65,11 @@ def _add_side(parser: argparse.ArgumentParser, side: str) -> None:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="schemadiff",
+        prog="dbdrift",
         allow_abbrev=False,
         description="Report schema drift between two PostgreSQL or MySQL databases or snapshots.",
     )
-    parser.add_argument("--version", action="version", version=f"schemadiff {__version__}")
+    parser.add_argument("--version", action="version", version=f"dbdrift {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
 
     compare = sub.add_parser("compare", help="compare two schemas and report drift")
@@ -176,7 +176,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)  # argparse exits with status 2 on usage errors
     try:
         return _compare(args) if args.command == "compare" else _snapshot(args)
-    except SchemaDiffError as exc:
+    except DbDriftError as exc:
         print(f"error: {redact(str(exc))}", file=sys.stderr)
         return EXIT_ERROR
     except KeyboardInterrupt:

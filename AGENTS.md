@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Guidance for AI coding agents (and humans) working on SchemaDiff.
+Guidance for AI coding agents (and humans) working on dbdrift.
 
 ## What this project is
 
@@ -16,7 +16,7 @@ make lint               # ruff check + ruff format --check
 make typecheck          # mypy --strict
 make test-unit          # no database needed
 make db-up / db-down    # docker compose: postgres:16, mysql:8.4 on 127.0.0.1
-make test-integration   # needs SCHEMADIFF_PG_URL and SCHEMADIFF_MYSQL_URL (see .env.example)
+make test-integration   # needs DBDRIFT_PG_URL and DBDRIFT_MYSQL_URL (see .env.example)
 make test               # unit + integration with branch coverage (>= 90%)
 make check              # lint + typecheck + test
 ```
@@ -24,7 +24,7 @@ make check              # lint + typecheck + test
 ## Layout
 
 ```
-src/schemadiff/
+src/dbdrift/
   cli.py          argparse CLI, exit codes
   urls.py         URL parsing, env resolution, password masking
   inspect/        read-only catalog inspection (postgres.py, mysql.py, common.py)
@@ -49,6 +49,6 @@ tests/integration/ real PostgreSQL and MySQL; SQL setup scripts in tests/integra
 - **No false positives.** Identical schemas must produce zero changes. When you add a
   field to the model, add normalization for it and an equivalent-spelling test.
 - **Never weaken tests.** Fix the code, not the check. Do not skip tests or lower coverage
-  thresholds. CI sets `SCHEMADIFF_REQUIRE_DB=1` so a missing database fails the run.
+  thresholds. CI sets `DBDRIFT_REQUIRE_DB=1` so a missing database fails the run.
 - **Diff stays pure.** `diff.py` does no I/O and works on model objects only.
 - Style: ruff (`E,F,W,I,B,UP,SIM,RUF`), mypy strict, Python 3.11+, Conventional Commits.

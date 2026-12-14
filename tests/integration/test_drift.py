@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from schemadiff import snapshot
-from schemadiff.diff import Options, diff_schemas
-from schemadiff.inspect import inspect_database
-from schemadiff.urls import parse_url
+from dbdrift import snapshot
+from dbdrift.diff import Options, diff_schemas
+from dbdrift.inspect import inspect_database
+from dbdrift.urls import parse_url
 from tests.integration.conftest import Db, summarize
 from tests.integration.expected import MYSQL_EXPECTED, PG_EXPECTED
 

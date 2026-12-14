@@ -11,7 +11,7 @@ import hashlib
 import re
 from collections.abc import Callable
 
-from schemadiff.urls import MYSQL, POSTGRESQL
+from dbdrift.urls import MYSQL, POSTGRESQL
 
 # A quoted segment: 'string', "identifier" or `identifier`. Everything outside these
 # segments may be re-cased and re-spaced; quoted content is never touched.

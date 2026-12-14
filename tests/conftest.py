@@ -4,7 +4,7 @@ from collections.abc import Iterator
 
 import pytest
 
-from schemadiff import urls
+from dbdrift import urls
 
 
 @pytest.fixture(autouse=True)

@@ -5,8 +5,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
-from schemadiff.diff import Change, count_by_severity
-from schemadiff.model import Schema
+from dbdrift.diff import Change, count_by_severity
+from dbdrift.model import Schema
 
 FORMATS = ("text", "json", "markdown")
 
@@ -63,8 +63,8 @@ def summary_line(changes: list[Change]) -> str:
 
 
 def render(fmt: str, changes: list[Change], source: SideInfo, target: SideInfo) -> str:
-    from schemadiff.report import json as json_report
-    from schemadiff.report import markdown, text
+    from dbdrift.report import json as json_report
+    from dbdrift.report import markdown, text
 
     if fmt == "json":
         return json_report.render(changes, source, target)

@@ -5,9 +5,9 @@ from pathlib import Path
 
 import pytest
 
-from schemadiff import snapshot
-from schemadiff.errors import SnapshotError
-from schemadiff.model import (
+from dbdrift import snapshot
+from dbdrift.errors import SnapshotError
+from dbdrift.model import (
     CheckConstraint,
     Column,
     ForeignKey,

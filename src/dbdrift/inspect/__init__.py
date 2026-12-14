@@ -9,9 +9,9 @@ from sqlalchemy import Engine, create_engine, event
 from sqlalchemy.engine import URL, Connection
 from sqlalchemy.exc import SQLAlchemyError
 
-from schemadiff.errors import DatabaseError, InputError
-from schemadiff.model import Schema
-from schemadiff.urls import MYSQL, POSTGRESQL, redact, safe_url
+from dbdrift.errors import DatabaseError, InputError
+from dbdrift.model import Schema
+from dbdrift.urls import MYSQL, POSTGRESQL, redact, safe_url
 
 CONNECT_TIMEOUT_SECONDS = 10
 
@@ -55,7 +55,7 @@ def read_only_connection(url: URL, dialect: str) -> Iterator[Connection]:
 
 def inspect_database(url: URL, dialect: str, schema: str | None) -> Schema:
     """Read the schema (PostgreSQL schema, or MySQL database) behind a URL."""
-    from schemadiff.inspect import mysql, postgres
+    from dbdrift.inspect import mysql, postgres
 
     try:
         with read_only_connection(url, dialect) as connection:

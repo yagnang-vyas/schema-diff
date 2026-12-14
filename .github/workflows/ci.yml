@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, "claude/**"]
+    branches: [main]
   pull_request:
 
 permissions:
@@ -19,26 +19,26 @@ jobs:
       postgres:
         image: postgres:16
         env:
-          POSTGRES_USER: schemadiff
+          POSTGRES_USER: dbdrift
           POSTGRES_PASSWORD: ci_local_only_pw
-          POSTGRES_DB: schemadiff
+          POSTGRES_DB: dbdrift
         ports: ["5432:5432"]
         options: >-
-          --health-cmd "pg_isready -U schemadiff -d schemadiff"
+          --health-cmd "pg_isready -U dbdrift -d dbdrift"
           --health-interval 5s --health-timeout 5s --health-retries 20
       mysql:
         image: mysql:8.4
         env:
           MYSQL_ROOT_PASSWORD: ci_local_only_pw
-          MYSQL_DATABASE: schemadiff
+          MYSQL_DATABASE: dbdrift
         ports: ["3306:3306"]
         options: >-
           --health-cmd "mysqladmin ping -h 127.0.0.1 -uroot -pci_local_only_pw --silent"
           --health-interval 5s --health-timeout 5s --health-retries 30
     env:
-      SCHEMADIFF_REQUIRE_DB: "1"
-      SCHEMADIFF_PG_URL: postgresql+psycopg://schemadiff:ci_local_only_pw@127.0.0.1:5432/schemadiff
-      SCHEMADIFF_MYSQL_URL: mysql+pymysql://root:ci_local_only_pw@127.0.0.1:3306/schemadiff
+      DBDRIFT_REQUIRE_DB: "1"
+      DBDRIFT_PG_URL: postgresql+psycopg://dbdrift:ci_local_only_pw@127.0.0.1:5432/dbdrift
+      DBDRIFT_MYSQL_URL: mysql+pymysql://root:ci_local_only_pw@127.0.0.1:3306/dbdrift
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

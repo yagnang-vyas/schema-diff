@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from schemadiff.inspect import inspect_database
-from schemadiff.model import Schema
-from schemadiff.urls import parse_url
+from dbdrift.inspect import inspect_database
+from dbdrift.model import Schema
+from dbdrift.urls import parse_url
 from tests.integration.conftest import Db
 
 

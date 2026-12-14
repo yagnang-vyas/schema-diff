@@ -11,9 +11,9 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from schemadiff import __version__
-from schemadiff.errors import SnapshotError
-from schemadiff.model import Schema, Table
+from dbdrift import __version__
+from dbdrift.errors import SnapshotError
+from dbdrift.model import Schema, Table
 
 SCHEMA_VERSION = 1
 _DIALECTS = {"postgresql", "mysql"}
@@ -31,7 +31,7 @@ def captured_at_now() -> str:
 def to_dict(schema: Schema, captured_at: str) -> dict[str, Any]:
     return {
         "schema_version": SCHEMA_VERSION,
-        "tool": {"name": "schemadiff", "version": __version__},
+        "tool": {"name": "dbdrift", "version": __version__},
         "dialect": schema.dialect,
         "server_version": schema.server_version,
         "schema": schema.schema,

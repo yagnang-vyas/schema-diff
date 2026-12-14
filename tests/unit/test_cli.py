@@ -9,8 +9,8 @@ from pathlib import Path
 
 import pytest
 
-from schemadiff import cli, snapshot
-from schemadiff.model import Column, Index, Schema, Table
+from dbdrift import cli, snapshot
+from dbdrift.model import Column, Index, Schema, Table
 
 Snaps = dict[str, Path]
 
@@ -83,7 +83,7 @@ def test_formats(capsys: pytest.CaptureFixture[str], snaps: Snaps) -> None:
     _, js, _ = run(capsys, *compare(snaps["a"], snaps["b"], "--format", "json"))
     assert json.loads(js)["changes"][0]["attribute"] == "type"
     _, md, _ = run(capsys, *compare(snaps["a"], snaps["b"], "--format", "markdown"))
-    assert "# SchemaDiff report" in md
+    assert "# dbdrift report" in md
     _, md_same, _ = run(capsys, *compare(snaps["a"], snaps["same"], "--format", "markdown"))
     assert "No differences found." in md_same
     _, js_same, _ = run(capsys, *compare(snaps["a"], snaps["same"], "--format", "json"))
@@ -136,7 +136,7 @@ def test_version(capsys: pytest.CaptureFixture[str]) -> None:
     with pytest.raises(SystemExit) as info:
         cli.main(["--version"])
     assert info.value.code == 0
-    assert capsys.readouterr().out.startswith("schemadiff ")
+    assert capsys.readouterr().out.startswith("dbdrift ")
 
 
 def test_missing_environment_variable(
@@ -233,7 +233,7 @@ def test_interrupt_and_broken_pipe_and_unexpected_errors(
     def boom(*_a: object, **_k: object) -> None:
         raise RuntimeError("kaput s3cr3t-token")
 
-    from schemadiff.urls import register_secret
+    from dbdrift.urls import register_secret
 
     register_secret("s3cr3t-token")
     monkeypatch.setattr(cli, "diff_schemas", boom)
@@ -277,9 +277,9 @@ def test_module_entry_point() -> None:
     import subprocess
 
     result = subprocess.run(
-        [sys.executable, "-m", "schemadiff", "--version"],
+        [sys.executable, "-m", "dbdrift", "--version"],
         capture_output=True,
         text=True,
         check=True,
     )
-    assert result.stdout.startswith("schemadiff ")
+    assert result.stdout.startswith("dbdrift ")

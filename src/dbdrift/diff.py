@@ -9,8 +9,8 @@ from enum import IntEnum
 from fnmatch import fnmatchcase
 from typing import Any, TypeVar
 
-from schemadiff.errors import DialectMismatchError
-from schemadiff.model import (
+from dbdrift.errors import DialectMismatchError
+from dbdrift.model import (
     CheckConstraint,
     Column,
     ForeignKey,

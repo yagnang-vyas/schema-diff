@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import pytest
 
-from schemadiff.errors import InputError
-from schemadiff.urls import parse_url, redact, resolve_url, safe_url
+from dbdrift.errors import InputError
+from dbdrift.urls import parse_url, redact, resolve_url, safe_url
 
 
 def test_driver_normalisation() -> None:

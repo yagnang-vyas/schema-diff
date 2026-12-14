@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from schemadiff import __version__
-from schemadiff.diff import Change, count_by_severity
-from schemadiff.report import SideInfo, display, group_name, summary_line
+from dbdrift import __version__
+from dbdrift.diff import Change, count_by_severity
+from dbdrift.report import SideInfo, display, group_name, summary_line
 
 _MARKERS = {"added": "+", "removed": "-", "changed": "~"}
 
@@ -22,11 +22,11 @@ def _detail(change: Change) -> str:
 def render(changes: list[Change], source: SideInfo, target: SideInfo) -> str:
     counts = count_by_severity(changes)
     lines = [
-        "# SchemaDiff report",
+        "# dbdrift report",
         "",
         f"- **Source:** {source.describe()}",
         f"- **Target:** {target.describe()}",
-        f"- **Tool:** schemadiff {__version__}",
+        f"- **Tool:** dbdrift {__version__}",
         "",
         "## Summary",
         "",

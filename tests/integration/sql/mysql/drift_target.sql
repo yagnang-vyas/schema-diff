@@ -1,4 +1,4 @@
--- SchemaDiff drift fixture (MySQL), target side. Compare with drift_source.sql.
+-- dbdrift drift fixture (MySQL), target side. Compare with drift_source.sql.
 -- Apply with: mysql -h127.0.0.1 -P<port> -uroot -p < drift_target.sql
 DROP DATABASE IF EXISTS drift_target;
 CREATE DATABASE drift_target;

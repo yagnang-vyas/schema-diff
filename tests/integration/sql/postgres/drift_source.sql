@@ -1,5 +1,5 @@
--- SchemaDiff drift fixture (PostgreSQL), source side. Compare with drift_target.sql.
--- Apply with: psql "$SCHEMADIFF_PG_URL" -f drift_source.sql
+-- dbdrift drift fixture (PostgreSQL), source side. Compare with drift_target.sql.
+-- Apply with: psql "$DBDRIFT_PG_URL" -f drift_source.sql
 DROP SCHEMA IF EXISTS drift_source CASCADE;
 CREATE SCHEMA drift_source;
 SET search_path = drift_source;

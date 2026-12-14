@@ -4,7 +4,7 @@ from dataclasses import replace
 
 import pytest
 
-from schemadiff.diff import (
+from dbdrift.diff import (
     Change,
     Options,
     Severity,
@@ -13,8 +13,8 @@ from schemadiff.diff import (
     exceeds,
     table_selected,
 )
-from schemadiff.errors import DialectMismatchError
-from schemadiff.model import (
+from dbdrift.errors import DialectMismatchError
+from dbdrift.model import (
     CheckConstraint,
     Column,
     ForeignKey,

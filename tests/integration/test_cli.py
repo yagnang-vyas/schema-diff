@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from schemadiff.cli import main
+from dbdrift.cli import main
 from tests.integration.conftest import Db
 
 
@@ -97,7 +97,7 @@ def test_json_format_is_stable(urls: Db, capsys: pytest.CaptureFixture[str]) -> 
 def test_markdown_format(urls: Db, capsys: pytest.CaptureFixture[str]) -> None:
     code, out, _ = run(capsys, *compare_args("--format", "markdown"))
     assert code == 1
-    assert out.startswith("# SchemaDiff report")
+    assert out.startswith("# dbdrift report")
     assert "## `orders`" in out
     assert "| --- | --- | --- | --- | --- |" in out
     assert "`orders.note`" in out

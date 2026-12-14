@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from schemadiff.normalize import (
+from dbdrift.normalize import (
     hash_definition,
     is_sequence_default,
     normalize_default,

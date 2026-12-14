@@ -3,20 +3,28 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "schemadiff"
+name = "dbdrift"
 version = "0.1.0"
 description = "Read-only CLI that reports schema drift between PostgreSQL or MySQL databases and saved snapshots."
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "Yagnang Vyas" }]
 requires-python = ">=3.11"
+keywords = ["postgresql", "mysql", "schema", "drift", "snapshot", "database", "cli"]
 classifiers = [
-    "Development Status :: 4 - Beta",
+    "Development Status :: 3 - Alpha",
     "Environment :: Console",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Database",
+    "Typing :: Typed",
 ]
 dependencies = [
     "SQLAlchemy>=2.0",
@@ -24,14 +32,23 @@ dependencies = [
     "PyMySQL>=1.1",
 ]
 
+[project.urls]
+Homepage = "https://github.com/yagnang-vyas/schema-diff"
+Repository = "https://github.com/yagnang-vyas/schema-diff"
+Issues = "https://github.com/yagnang-vyas/schema-diff/issues"
+Changelog = "https://github.com/yagnang-vyas/schema-diff/blob/main/CHANGELOG.md"
+
 [project.optional-dependencies]
 dev = ["pytest", "pytest-cov", "ruff", "mypy"]
 
 [project.scripts]
-schemadiff = "schemadiff.cli:main"
+dbdrift = "dbdrift.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+dbdrift = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -40,7 +57,7 @@ markers = ["integration: needs real PostgreSQL / MySQL databases"]
 
 [tool.coverage.run]
 branch = true
-source = ["schemadiff"]
+source = ["dbdrift"]
 
 [tool.coverage.report]
 fail_under = 90

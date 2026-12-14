@@ -9,7 +9,7 @@ from urllib.parse import quote
 from sqlalchemy.engine import URL, make_url
 from sqlalchemy.exc import ArgumentError
 
-from schemadiff.errors import InputError
+from dbdrift.errors import InputError
 
 POSTGRESQL = "postgresql"
 MYSQL = "mysql"

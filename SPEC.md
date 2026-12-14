@@ -1,6 +1,6 @@
-# SchemaDiff specification
+# dbdrift specification
 
-SchemaDiff is a read-only CLI that compares two PostgreSQL or two MySQL schemas (live
+dbdrift is a read-only CLI that compares two PostgreSQL or two MySQL schemas (live
 databases or saved snapshots) and reports drift. This document is the behavioural
 reference; `README.md` is the user guide.
 
