@@ -4,7 +4,7 @@ from dataclasses import replace
 
 import pytest
 
-from dbdrift.diff import (
+from dbparity.diff import (
     Change,
     Options,
     Severity,
@@ -13,8 +13,8 @@ from dbdrift.diff import (
     exceeds,
     table_selected,
 )
-from dbdrift.errors import DialectMismatchError
-from dbdrift.model import (
+from dbparity.errors import DialectMismatchError
+from dbparity.model import (
     CheckConstraint,
     Column,
     ForeignKey,

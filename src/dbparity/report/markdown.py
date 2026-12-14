@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from dbdrift import __version__
-from dbdrift.diff import Change, count_by_severity
-from dbdrift.report import SideInfo, display, group_name, summary_line
+from dbparity import __version__
+from dbparity.diff import Change, count_by_severity
+from dbparity.report import SideInfo, display, group_name, summary_line
 
 _MARKERS = {"added": "+", "removed": "-", "changed": "~"}
 
@@ -22,11 +22,11 @@ def _detail(change: Change) -> str:
 def render(changes: list[Change], source: SideInfo, target: SideInfo) -> str:
     counts = count_by_severity(changes)
     lines = [
-        "# dbdrift report",
+        "# dbparity report",
         "",
         f"- **Source:** {source.describe()}",
         f"- **Target:** {target.describe()}",
-        f"- **Tool:** dbdrift {__version__}",
+        f"- **Tool:** dbparity {__version__}",
         "",
         "## Summary",
         "",

@@ -1,4 +1,4 @@
--- dbdrift drift fixture (MySQL), source side. Compare with drift_target.sql.
+-- dbparity drift fixture (MySQL), source side. Compare with drift_target.sql.
 -- Apply with: mysql -h127.0.0.1 -P<port> -uroot -p < drift_source.sql
 DROP DATABASE IF EXISTS drift_source;
 CREATE DATABASE drift_source;

@@ -19,15 +19,15 @@ test-unit:
 	pytest tests/unit
 
 test-integration:
-	@test -n "$$DBDRIFT_PG_URL" || (echo "DBDRIFT_PG_URL is not set (copy .env.example to .env)" >&2; exit 2)
-	@test -n "$$DBDRIFT_MYSQL_URL" || (echo "DBDRIFT_MYSQL_URL is not set (copy .env.example to .env)" >&2; exit 2)
-	DBDRIFT_REQUIRE_DB=1 pytest tests/integration
+	@test -n "$$DBPARITY_PG_URL" || (echo "DBPARITY_PG_URL is not set (copy .env.example to .env)" >&2; exit 2)
+	@test -n "$$DBPARITY_MYSQL_URL" || (echo "DBPARITY_MYSQL_URL is not set (copy .env.example to .env)" >&2; exit 2)
+	DBPARITY_REQUIRE_DB=1 pytest tests/integration
 
 # Unit and integration tests in one run so branch coverage covers both.
 test:
-	@test -n "$$DBDRIFT_PG_URL" || (echo "DBDRIFT_PG_URL is not set (copy .env.example to .env)" >&2; exit 2)
-	@test -n "$$DBDRIFT_MYSQL_URL" || (echo "DBDRIFT_MYSQL_URL is not set (copy .env.example to .env)" >&2; exit 2)
-	DBDRIFT_REQUIRE_DB=1 pytest --cov --cov-report=term-missing
+	@test -n "$$DBPARITY_PG_URL" || (echo "DBPARITY_PG_URL is not set (copy .env.example to .env)" >&2; exit 2)
+	@test -n "$$DBPARITY_MYSQL_URL" || (echo "DBPARITY_MYSQL_URL is not set (copy .env.example to .env)" >&2; exit 2)
+	DBPARITY_REQUIRE_DB=1 pytest --cov --cov-report=term-missing
 
 check: lint typecheck test
 

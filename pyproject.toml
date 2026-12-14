@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "dbdrift"
+name = "dbparity"
 version = "0.1.0"
 description = "Read-only CLI that reports schema drift between PostgreSQL or MySQL databases and saved snapshots."
 readme = "README.md"
@@ -42,13 +42,13 @@ Changelog = "https://github.com/yagnang-vyas/schema-diff/blob/main/CHANGELOG.md"
 dev = ["pytest", "pytest-cov", "ruff", "mypy"]
 
 [project.scripts]
-dbdrift = "dbdrift.cli:main"
+dbparity = "dbparity.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-dbdrift = ["py.typed"]
+dbparity = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -57,7 +57,7 @@ markers = ["integration: needs real PostgreSQL / MySQL databases"]
 
 [tool.coverage.run]
 branch = true
-source = ["dbdrift"]
+source = ["dbparity"]
 
 [tool.coverage.report]
 fail_under = 90

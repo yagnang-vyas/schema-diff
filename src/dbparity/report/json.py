@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import json
 
-from dbdrift.diff import Change, count_by_severity
-from dbdrift.report import SideInfo
+from dbparity.diff import Change, count_by_severity
+from dbparity.report import SideInfo
 
 FORMAT_VERSION = 1
 

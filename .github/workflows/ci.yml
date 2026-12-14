@@ -19,26 +19,26 @@ jobs:
       postgres:
         image: postgres:16
         env:
-          POSTGRES_USER: dbdrift
+          POSTGRES_USER: dbparity
           POSTGRES_PASSWORD: ci_local_only_pw
-          POSTGRES_DB: dbdrift
+          POSTGRES_DB: dbparity
         ports: ["5432:5432"]
         options: >-
-          --health-cmd "pg_isready -U dbdrift -d dbdrift"
+          --health-cmd "pg_isready -U dbparity -d dbparity"
           --health-interval 5s --health-timeout 5s --health-retries 20
       mysql:
         image: mysql:8.4
         env:
           MYSQL_ROOT_PASSWORD: ci_local_only_pw
-          MYSQL_DATABASE: dbdrift
+          MYSQL_DATABASE: dbparity
         ports: ["3306:3306"]
         options: >-
           --health-cmd "mysqladmin ping -h 127.0.0.1 -uroot -pci_local_only_pw --silent"
           --health-interval 5s --health-timeout 5s --health-retries 30
     env:
-      DBDRIFT_REQUIRE_DB: "1"
-      DBDRIFT_PG_URL: postgresql+psycopg://dbdrift:ci_local_only_pw@127.0.0.1:5432/dbdrift
-      DBDRIFT_MYSQL_URL: mysql+pymysql://root:ci_local_only_pw@127.0.0.1:3306/dbdrift
+      DBPARITY_REQUIRE_DB: "1"
+      DBPARITY_PG_URL: postgresql+psycopg://dbparity:ci_local_only_pw@127.0.0.1:5432/dbparity
+      DBPARITY_MYSQL_URL: mysql+pymysql://root:ci_local_only_pw@127.0.0.1:3306/dbparity
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

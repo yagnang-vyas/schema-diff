@@ -56,7 +56,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: pypi
-      url: https://pypi.org/p/dbdrift
+      url: https://pypi.org/p/dbparity
     permissions:
       id-token: write
     steps:

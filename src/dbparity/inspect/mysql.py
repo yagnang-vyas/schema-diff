@@ -8,17 +8,17 @@ from typing import Any
 from sqlalchemy import text
 from sqlalchemy.engine import Connection
 
-from dbdrift.errors import InputError
-from dbdrift.inspect.common import rank_columns, required_text
-from dbdrift.inspect.common import text as to_text
-from dbdrift.model import CheckConstraint, Column, ForeignKey, Index, Schema, Table
-from dbdrift.normalize import (
+from dbparity.errors import InputError
+from dbparity.inspect.common import rank_columns, required_text
+from dbparity.inspect.common import text as to_text
+from dbparity.model import CheckConstraint, Column, ForeignKey, Index, Schema, Table
+from dbparity.normalize import (
     hash_definition,
     normalize_default,
     normalize_expression,
     normalize_type,
 )
-from dbdrift.urls import MYSQL
+from dbparity.urls import MYSQL
 
 _NUMERIC_TYPES = {
     "tinyint",

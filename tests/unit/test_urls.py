@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import pytest
 
-from dbdrift.errors import InputError
-from dbdrift.urls import parse_url, redact, resolve_url, safe_url
+from dbparity.errors import InputError
+from dbparity.urls import parse_url, redact, resolve_url, safe_url
 
 
 def test_driver_normalisation() -> None:

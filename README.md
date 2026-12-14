@@ -1,11 +1,11 @@
-# dbdrift
+# dbparity
 
 A read-only command line tool that reports **schema drift** between two PostgreSQL
 databases, two MySQL databases, or saved schema snapshots.
 
 Staging and production drift apart: a hot-fix index added by hand, a column that is
 nullable in one environment, a migration applied on one side only. Nobody notices until a
-query plan changes or a deploy fails. dbdrift compares the catalogs, normalizes away
+query plan changes or a deploy fails. dbparity compares the catalogs, normalizes away
 spelling differences, and exits non-zero in CI when something really differs.
 
 - Compares tables, columns (type, nullability, default, identity, generated expressions,
@@ -17,12 +17,14 @@ spelling differences, and exits non-zero in CI when something really differs.
 
 ## Install
 
-From a clone (Python 3.11+):
+Requires Python 3.11 or newer.
 
 ```
-pip install .            # or: make install   (editable, with dev tools)
-dbdrift --version
+pip install dbparity
+dbparity --version
 ```
+
+To work on it, install from a clone with `make install` (editable, with dev tools).
 
 ## Quick start
 
@@ -30,19 +32,19 @@ dbdrift --version
 cp .env.example .env
 make db-up                                    # postgres:16 and mysql:8.4 on 127.0.0.1
 set -a; . ./.env; set +a
-psql "postgresql://dbdrift:pg_local_only_pw@127.0.0.1:55432/dbdrift" \
+psql "postgresql://dbparity:pg_local_only_pw@127.0.0.1:55432/dbparity" \
      -f tests/integration/sql/postgres/drift_source.sql \
      -f tests/integration/sql/postgres/drift_target.sql
 mysql -h127.0.0.1 -P53306 -uroot -p"$MYSQL_ROOT_PASSWORD" < tests/integration/sql/mysql/drift_source.sql
 mysql -h127.0.0.1 -P53306 -uroot -p"$MYSQL_ROOT_PASSWORD" < tests/integration/sql/mysql/drift_target.sql
 
 # PostgreSQL: two schemas in one database
-dbdrift compare --source-env DBDRIFT_PG_URL --target-env DBDRIFT_PG_URL \
+dbparity compare --source-env DBPARITY_PG_URL --target-env DBPARITY_PG_URL \
     --source-schema drift_source --target-schema drift_target
 
 # MySQL: schema = database, so use one URL per side
 export SRC='mysql://root:...@127.0.0.1:53306/drift_source' TGT='mysql://root:...@127.0.0.1:53306/drift_target'
-dbdrift compare --source-env SRC --target-env TGT
+dbparity compare --source-env SRC --target-env TGT
 ```
 
 ### Sample output
@@ -50,9 +52,9 @@ dbdrift compare --source-env SRC --target-env TGT
 Real output from the bundled drift scripts (PostgreSQL 16.15, restricted to two tables):
 
 ```
-$ dbdrift compare --source-env SD_PG --target-env SD_PG \
+$ dbparity compare --source-env SD_PG --target-env SD_PG \
     --source-schema drift_source --target-schema drift_target --include-tables products,tags
-dbdrift 0.1.0
+dbparity 0.1.0
   source: env SD_PG (PostgreSQL 16.15, schema drift_source)
   target: env SD_PG (PostgreSQL 16.15, schema drift_target)
 
@@ -94,10 +96,10 @@ Markers: `+` only in target, `-` only in source, `~` changed. `source` is the ba
 ## Usage
 
 ```
-dbdrift compare (--source-env VAR | --source URL | --source-snapshot FILE)
+dbparity compare (--source-env VAR | --source URL | --source-snapshot FILE)
                    (--target-env VAR | --target URL | --target-snapshot FILE)
                    [options] [--format text|json|markdown] [--fail-on error|warning|note|never]
-dbdrift snapshot (--env VAR | --url URL) -o FILE [--schema NAME]
+dbparity snapshot (--env VAR | --url URL) -o FILE [--schema NAME]
 ```
 
 | option | meaning |
@@ -180,28 +182,28 @@ compare equal.
 
 ## Using it in CI against staging
 
-Create a read-only user. dbdrift only reads catalogs.
+Create a read-only user. dbparity only reads catalogs.
 
 PostgreSQL:
 
 ```sql
-CREATE ROLE dbdrift LOGIN PASSWORD '...';
-GRANT CONNECT ON DATABASE app TO dbdrift;
-GRANT USAGE ON SCHEMA public TO dbdrift;
+CREATE ROLE dbparity LOGIN PASSWORD '...';
+GRANT CONNECT ON DATABASE app TO dbparity;
+GRANT USAGE ON SCHEMA public TO dbparity;
 -- the catalogs are readable by default; no table privileges are needed
 ```
 
 MySQL (`information_schema` only shows objects the user has some privilege on):
 
 ```sql
-CREATE USER 'dbdrift'@'%' IDENTIFIED BY '...';
-GRANT SELECT ON app.* TO 'dbdrift'@'%';
+CREATE USER 'dbparity'@'%' IDENTIFIED BY '...';
+GRANT SELECT ON app.* TO 'dbparity'@'%';
 ```
 
 Then in the pipeline, with the URL in a secret environment variable:
 
 ```
-dbdrift compare --source-env PROD_URL --target-env STAGING_URL --fail-on warning
+dbparity compare --source-env PROD_URL --target-env STAGING_URL --fail-on warning
 ```
 
 ### Snapshot workflow
@@ -210,8 +212,8 @@ Commit a snapshot of production and compare new environments against it in CI, w
 giving CI access to production:
 
 ```
-dbdrift snapshot --env PROD_URL -o schema/prod.json          # run by someone with access
-dbdrift compare --source-snapshot schema/prod.json --target-env STAGING_URL
+dbparity snapshot --env PROD_URL -o schema/prod.json          # run by someone with access
+dbparity compare --source-snapshot schema/prod.json --target-env STAGING_URL
 ```
 
 Snapshots hold only the dialect, server version and catalog metadata: no credentials, no
@@ -233,8 +235,8 @@ make install && make db-up
 make check          # ruff, mypy --strict, unit + integration tests, >= 90% branch coverage
 ```
 
-`make test-integration` needs `DBDRIFT_PG_URL` and `DBDRIFT_MYSQL_URL` (see
-`.env.example`); CI sets `DBDRIFT_REQUIRE_DB=1` so missing databases fail the run.
+`make test-integration` needs `DBPARITY_PG_URL` and `DBPARITY_MYSQL_URL` (see
+`.env.example`); CI sets `DBPARITY_REQUIRE_DB=1` so missing databases fail the run.
 CI runs Python 3.11 to 3.14 against `postgres:16` and `mysql:8.4` service containers.
 
 ## Limitations
@@ -249,7 +251,7 @@ CI runs Python 3.11 to 3.14 against `postgres:16` and `mysql:8.4` service contai
 [migra](https://github.com/djrobstep/migra) (PostgreSQL, generates migrations, archived),
 [pg-schema-diff](https://github.com/stripe/pg-schema-diff), `mysqldiff` (MySQL Utilities,
 discontinued), [Atlas](https://atlasgo.io) (schema-as-code platform) and Liquibase `diff`.
-dbdrift is a focused, read-only drift reporter for both engines with CI exit codes.
+dbparity is a focused, read-only drift reporter for both engines with CI exit codes.
 
 ## Roadmap
 

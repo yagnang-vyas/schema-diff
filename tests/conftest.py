@@ -4,7 +4,7 @@ from collections.abc import Iterator
 
 import pytest
 
-from dbdrift import urls
+from dbparity import urls
 
 
 @pytest.fixture(autouse=True)

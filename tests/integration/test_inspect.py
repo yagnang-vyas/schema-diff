@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from dbdrift.inspect import inspect_database
-from dbdrift.model import Schema
-from dbdrift.urls import parse_url
+from dbparity.inspect import inspect_database
+from dbparity.model import Schema
+from dbparity.urls import parse_url
 from tests.integration.conftest import Db
 
 

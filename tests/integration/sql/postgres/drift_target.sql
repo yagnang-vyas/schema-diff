@@ -1,5 +1,5 @@
--- dbdrift drift fixture (PostgreSQL), target side. Compare with drift_source.sql.
--- Apply with: psql "$DBDRIFT_PG_URL" -f drift_target.sql
+-- dbparity drift fixture (PostgreSQL), target side. Compare with drift_source.sql.
+-- Apply with: psql "$DBPARITY_PG_URL" -f drift_target.sql
 DROP SCHEMA IF EXISTS drift_target CASCADE;
 CREATE SCHEMA drift_target;
 SET search_path = drift_target;

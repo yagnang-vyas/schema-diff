@@ -9,17 +9,17 @@ from pathlib import Path
 import pytest
 from sqlalchemy import create_engine
 
-from dbdrift.diff import Change
-from dbdrift.urls import parse_url
+from dbparity.diff import Change
+from dbparity.urls import parse_url
 
 SQL_DIR = Path(__file__).parent / "sql"
-ENV_VARS = {"postgresql": "DBDRIFT_PG_URL", "mysql": "DBDRIFT_MYSQL_URL"}
+ENV_VARS = {"postgresql": "DBPARITY_PG_URL", "mysql": "DBPARITY_MYSQL_URL"}
 
 
 @dataclass(frozen=True)
 class Db:
     dialect: str
-    url: str  # administrative URL (setup only; dbdrift itself reads)
+    url: str  # administrative URL (setup only; dbparity itself reads)
 
     def run_script(self, script: str) -> None:
         """Apply a SQL script on a separate autocommit connection (test setup only)."""
@@ -62,8 +62,8 @@ def db(request: pytest.FixtureRequest) -> Db:
     dialect: str = request.param
     value = os.environ.get(ENV_VARS[dialect])
     if not value:
-        if os.environ.get("DBDRIFT_REQUIRE_DB") == "1":
-            pytest.fail(f"{ENV_VARS[dialect]} is not set but DBDRIFT_REQUIRE_DB=1")
+        if os.environ.get("DBPARITY_REQUIRE_DB") == "1":
+            pytest.fail(f"{ENV_VARS[dialect]} is not set but DBPARITY_REQUIRE_DB=1")
         pytest.skip(f"{ENV_VARS[dialect]} is not set")
     return Db(dialect, value)
 

@@ -5,9 +5,9 @@ from pathlib import Path
 
 import pytest
 
-from dbdrift import snapshot
-from dbdrift.errors import SnapshotError
-from dbdrift.model import (
+from dbparity import snapshot
+from dbparity.errors import SnapshotError
+from dbparity.model import (
     CheckConstraint,
     Column,
     ForeignKey,

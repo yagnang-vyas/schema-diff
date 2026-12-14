@@ -6,9 +6,9 @@ import pytest
 from sqlalchemy import text
 from sqlalchemy.exc import DBAPIError
 
-from dbdrift.errors import DatabaseError, InputError
-from dbdrift.inspect import inspect_database, read_only_connection
-from dbdrift.urls import parse_url, register_secret
+from dbparity.errors import DatabaseError, InputError
+from dbparity.inspect import inspect_database, read_only_connection
+from dbparity.urls import parse_url, register_secret
 from tests.integration.conftest import Db
 
 PASSWORD_PROBE = "Sup3r$ecret-pw!"
@@ -23,7 +23,7 @@ def test_connection_helper_can_read(drift: Db) -> None:
 @pytest.mark.parametrize(
     "statement",
     [
-        "CREATE TABLE dbdrift_must_not_exist (id int)",
+        "CREATE TABLE dbparity_must_not_exist (id int)",
         "DROP TABLE users",
     ],
 )
@@ -55,7 +55,7 @@ def test_inspection_leaves_no_trace(drift: Db) -> None:
         tables = connection.execute(
             text(
                 "select count(*) from information_schema.tables "
-                "where table_name = 'dbdrift_must_not_exist'"
+                "where table_name = 'dbparity_must_not_exist'"
             )
         ).scalar()
     assert tables == 0
@@ -91,9 +91,9 @@ def test_wrong_password_never_leaks_the_password(db: Db) -> None:
 def test_mysql_without_database_asks_for_one() -> None:
     import os
 
-    value = os.environ.get("DBDRIFT_MYSQL_URL")
+    value = os.environ.get("DBPARITY_MYSQL_URL")
     if not value:
-        pytest.fail("DBDRIFT_MYSQL_URL is not set")
+        pytest.fail("DBPARITY_MYSQL_URL is not set")
     url, dialect = parse_url(value)
     with pytest.raises(InputError, match="no MySQL database selected"):
         inspect_database(url.set(database=""), dialect, None)
